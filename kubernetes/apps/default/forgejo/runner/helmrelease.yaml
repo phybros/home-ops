@@ -24,7 +24,7 @@ spec:
           register:
             image: &image
               repository: code.forgejo.org/forgejo/runner
-              tag: 13.2.2
+              tag: 13.3.0
             env:
               FORGEJO_RUNNER_SECRET:
                 valueFrom:
