@@ -37,7 +37,10 @@ spec:
                   secretKeyRef:
                     name: altitude-postgres-app
                     key: password
-              DATABASE_URL: postgres://$(DB_USER):$(DB_PASSWORD)@altitude-postgres-rw.default.svc.cluster.local:5432/altitude?sslmode=disable
+              # app-template sorts env alphabetically; dependsOn puts DB_* first so $(...) expands
+              DATABASE_URL:
+                value: postgres://$(DB_USER):$(DB_PASSWORD)@altitude-postgres-rw.default.svc.cluster.local:5432/altitude?sslmode=disable
+                dependsOn: [ DB_USER, DB_PASSWORD ]
             envFrom:
               - secretRef:
                   name: altitude-secret
