@@ -22,3 +22,4 @@ resources:
   - ./famslide/ks.yaml
   - ./forgejo/ks.yaml
   - ./profilarr/ks.yaml
+  - ./altitude/ks.yaml
