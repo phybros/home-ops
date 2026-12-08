@@ -46,6 +46,13 @@
       minimumGroupSize: 2,
     },
     {
+      description: "Hold Kubernetes minor bumps until the Talos release supports them",
+      matchDatasources: ["docker"],
+      matchPackageNames: ["ghcr.io/siderolabs/kubelet"],
+      matchUpdateTypes: ["major", "minor"],
+      dependencyDashboardApproval: true,
+    },
+    {
       description: "Auto-merge GitHub Actions",
       matchManagers: ["github-actions"],
       automerge: true,
