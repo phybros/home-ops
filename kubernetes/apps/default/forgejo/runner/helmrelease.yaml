@@ -106,6 +106,10 @@ spec:
               dir: /data/cache
             container:
               network: ""
+              # Forgejo builds artifact upload/download URLs from ROOT_URL, so jobs
+              # must reach code.${SECRET_DOMAIN}. Pin it to the external gateway's
+              # LAN IP to skip Cloudflare Tunnel + Access.
+              options: --add-host=code.${SECRET_DOMAIN}:192.168.86.243
               privileged: false
               docker_host: "-"
     persistence:
