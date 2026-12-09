@@ -124,8 +124,12 @@ spec:
                   --email "$(FORGEJO_ADMIN_EMAIL)" \
                   --random-password --must-change-password=false \
                   || echo "admin user already exists"
+                # Labels must match runner.labels in the runner's config.yaml:
+                # re-registering on every server restart overwrites the labels
+                # the runner declared at startup.
                 forgejo forgejo-cli actions register \
                   --name forgejo-runner \
+                  --labels docker,ubuntu-latest \
                   --secret "$(FORGEJO_RUNNER_SECRET)"
                 echo "bootstrap complete"
                 exec sleep infinity
