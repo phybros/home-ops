@@ -33,6 +33,7 @@ spec:
             env:
               TZ: "America/Toronto"
               SHELF_PORT: &port 18888
+              SHELF_SESSION_DAYS: 180
               SHELF_TLS: "off"
               DATA_DIR: /data
             probes:
