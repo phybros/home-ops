@@ -23,7 +23,7 @@ spec:
           app:
             image: &image
               repository: code.forgejo.org/forgejo/forgejo
-              tag: 17.0.2-rootless
+              tag: 17.0.3-rootless
             env: &env
               TZ: America/Toronto
               # Server
