@@ -65,7 +65,7 @@ spec:
           dind:
             image:
               repository: docker.io/library/docker
-              tag: 29.10.1-dind
+              tag: 29.10.2-dind
             env:
               DOCKER_TLS_CERTDIR: /certs
             securityContext:
