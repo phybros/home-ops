@@ -23,7 +23,7 @@ spec:
           app:
             image:
               repository: docker.io/dangahagan/shelf
-              tag: 0.120.0
+              tag: 0.121.0
             # Upstream entrypoint needs root (chown + gosu); run uvicorn directly as UID 1000 instead.
             # TLS is terminated at the gateway, so the app serves plain HTTP.
             command:
